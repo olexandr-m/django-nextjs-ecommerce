@@ -10,6 +10,22 @@ export const authApiSlice = baseApiSlice.injectEndpoints({
         body: credentials,
       }),
     }),
+
+    activate: builder.mutation<T.ActivateResponse, T.ActivateData>({
+      query: (data) => ({
+        url: "/auth/activation/",
+        method: "POST",
+        body: data,
+      }),
+    }),
+
+    resendActivation: builder.mutation<T.ResendActivationResponse, T.ResendActivationData>({
+      query: (data) => ({
+        url: "/auth/resend-activation/",
+        method: "POST",
+        body: data,
+      }),
+    }),
   }),
 });
 

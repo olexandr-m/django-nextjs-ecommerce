@@ -8,3 +8,14 @@ export interface RegisterData {
   confirmed_password: string;
 }
 export type RegisterResponse = ApiResponse<{ user: User }>;
+
+export interface ActivateData {
+  uid: string;
+  token: string;
+}
+export type ActivateResponse = ApiResponse;
+
+export interface ResendActivationData {
+  email: string;
+}
+export type ResendActivationResponse = ApiResponse;
