@@ -5,16 +5,12 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
 export function useActivate({ uid, token }: ActivateData) {
-  const hasActivated = useRef(false);
+  const activatedKeyRef = useRef<string | null>(null);
   const t = useTranslations("auth.activation");
   const { showToast } = useToast();
 
   const [activate, mutationState] = useActivateMutation();
   const { isSuccess, isError, error, reset } = mutationState;
-
-  useEffect(() => {
-    hasActivated.current = false;
-  }, [uid, token]);
 
   const handleRetry = () => {
     reset();
@@ -22,9 +18,10 @@ export function useActivate({ uid, token }: ActivateData) {
   };
 
   useEffect(() => {
-    if (uid && token && !hasActivated.current) {
+    const key = `${uid}:${token}`;
+    if (uid && token && activatedKeyRef.current !== key) {
+      activatedKeyRef.current = key;
       activate({ uid, token });
-      hasActivated.current = true;
     }
   }, [uid, token, activate]);
 
