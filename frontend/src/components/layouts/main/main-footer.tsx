@@ -14,8 +14,9 @@ export default async function MainFooter() {
             height={100}
             width={200}
             alt="Footer shape"
+            aria-hidden="true"
             src="/assets/images/home-page/footer-shape-1.png"
-            style={{ width: "100%", height: "auto", aspectRatio: "200 / 100" }}
+            style={{ width: "200px", height: "100px" }}
           />
         </div>
 
