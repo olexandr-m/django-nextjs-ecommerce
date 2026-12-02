@@ -29,4 +29,4 @@ export const authApiSlice = baseApiSlice.injectEndpoints({
   }),
 });
 
-export const { useRegisterMutation } = authApiSlice;
+export const { useRegisterMutation, useActivateMutation, useResendActivationMutation } = authApiSlice;
