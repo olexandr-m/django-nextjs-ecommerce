@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:18+0200\n"
+"POT-Creation-Date: 2026-12-02 15:19+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,6 +33,13 @@ msgstr "Активуйте свій акаунт."
 #, python-format
 msgid "Attempted Registration at %(app_name)s"
 msgstr "Спроба реєстрації у %(app_name)s"
+
+#: core_apps/iam/exceptions.py:8 core_apps/iam/tests/test_exceptions.py:11
+msgid ""
+"This activation link is no longer valid. Please log in or request a new link."
+msgstr ""
+"Це посилання для активації більше не дійсне. Будь ласка, увійдіть або "
+"запитайте нове посилання."
 
 #: core_apps/iam/models/authentication.py:9
 msgid "Active"
@@ -66,7 +73,11 @@ msgstr "Роль"
 msgid "Passwords do not match."
 msgstr "Паролі не співпадають."
 
-#: core_apps/iam/views/registration_view.py:43
+#: core_apps/iam/views/activation_view.py:50
+msgid "Your account has been successfully activated."
+msgstr "Ваш обліковий запис було успішно активовано."
+
+#: core_apps/iam/views/registration_view.py:46
 msgid "Registration successful. Check your email to activate your account."
 msgstr ""
 "Реєстрація успішна. Перевірте свою електронну пошту, щоб активувати "

@@ -10,6 +10,8 @@ from core_apps.iam.throttles.auth_attempt_throttle import (
 )
 from django.contrib.auth import get_user_model
 from django.utils.translation import gettext as _
+from documentation.iam.schemas.activation_schema import activation_schema
+from drf_spectacular.utils import extend_schema
 from loguru import logger
 from rest_framework import permissions, status
 from rest_framework.request import Request
@@ -19,6 +21,7 @@ from rest_framework.views import APIView
 User = get_user_model()
 
 
+@extend_schema(**activation_schema)
 class ActivationView(APIView):
     permission_classes = (permissions.AllowAny,)
     throttle_classes = (
