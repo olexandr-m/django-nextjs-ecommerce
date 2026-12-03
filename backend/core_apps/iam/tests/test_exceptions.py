@@ -3,6 +3,8 @@ from core_apps.iam.exceptions import (
     InactiveAccountException,
     InvalidActivationException,
     InvalidCredentialException,
+    InvalidOtpException,
+    OtpExpiredException,
 )
 from django.utils.translation import gettext_lazy as _
 from rest_framework import status
@@ -47,4 +49,20 @@ def test_account_locked_exception_custom_locked_until():
     assert exc.detail == _(
         "Your account has been locked until 2001-01-01 01:01:01. Please contact support or try again later."
     )
+    assert exc.errors is None
+
+
+def test_otp_expired_exception():
+    exc = OtpExpiredException()
+
+    assert exc.status_code == status.HTTP_410_GONE
+    assert exc.detail == _("OTP has expired. Please try login again.")
+    assert exc.errors is None
+
+
+def test_invalid_otp_exception():
+    exc = InvalidOtpException()
+
+    assert exc.status_code == status.HTTP_401_UNAUTHORIZED
+    assert exc.detail == _("Invalid OTP code.")
     assert exc.errors is None

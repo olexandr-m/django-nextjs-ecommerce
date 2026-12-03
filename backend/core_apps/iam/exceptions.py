@@ -33,3 +33,15 @@ class AccountLockedException(AppException):
         else:
             message = _("Your account has been locked. Please contact support or try again later.")
         super().__init__(message=message)
+
+
+class OtpExpiredException(AppException):
+    status_code = 410
+    default_detail = _("OTP has expired. Please try login again.")
+    default_code = "otp_expired"
+
+
+class InvalidOtpException(AppException):
+    status_code = 401
+    default_detail = _("Invalid OTP code.")
+    default_code = "otp_invalid"
