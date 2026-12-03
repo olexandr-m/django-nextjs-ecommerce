@@ -45,5 +45,5 @@ class Authentication(AbstractBaseUser):
             and self.locked_until > timezone.now()
         )
 
-    class Meta:
+    class Meta(AbstractBaseUser.Meta):
         abstract = True
