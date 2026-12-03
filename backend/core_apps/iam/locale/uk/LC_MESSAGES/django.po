@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:35+0200\n"
+"POT-Creation-Date: 2026-12-03 16:28+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,12 +34,45 @@ msgstr "Активуйте свій акаунт."
 msgid "Attempted Registration at %(app_name)s"
 msgstr "Спроба реєстрації у %(app_name)s"
 
-#: core_apps/iam/exceptions.py:8 core_apps/iam/tests/test_exceptions.py:11
+#: core_apps/iam/exceptions.py:7 core_apps/iam/tests/test_exceptions.py:17
 msgid ""
 "This activation link is no longer valid. Please log in or request a new link."
 msgstr ""
 "Це посилання для активації більше не дійсне. Будь ласка, увійдіть або "
 "запитайте нове посилання."
+
+#: core_apps/iam/exceptions.py:13 core_apps/iam/tests/test_exceptions.py:25
+msgid "The email or password you entered is incorrect."
+msgstr "Введена електронна пошта або пароль є невірними."
+
+#: core_apps/iam/exceptions.py:19 core_apps/iam/tests/test_exceptions.py:33
+msgid "Your account is not active yet. Please check your email to activate it."
+msgstr ""
+"Ваш акаунт ще не активовано. Перевірте електронну пошту, щоб активувати його."
+
+#: core_apps/iam/exceptions.py:30
+#, python-format
+msgid ""
+"Your account has been locked until %(locked_until)s. Please contact support "
+"or try again later."
+msgstr ""
+"Ваш акаунт заблоковано до %(locked_until)s. Будь ласка, зверніться до "
+"підтримки або спробуйте пізніше."
+
+#: core_apps/iam/exceptions.py:34 core_apps/iam/tests/test_exceptions.py:41
+msgid ""
+"Your account has been locked. Please contact support or try again later."
+msgstr ""
+"Ваш акаунт заблоковано. Будь ласка, зверніться до підтримки або спробуйте "
+"пізніше."
+
+#: core_apps/iam/exceptions.py:40 core_apps/iam/tests/test_exceptions.py:59
+msgid "OTP has expired. Please try login again."
+msgstr "Термін дії OTP закінчився. Будь ласка, спробуйте увійти знову."
+
+#: core_apps/iam/exceptions.py:46 core_apps/iam/tests/test_exceptions.py:67
+msgid "Invalid OTP code."
+msgstr "Невірний код OTP."
 
 #: core_apps/iam/models/authentication.py:9
 msgid "Active"
@@ -73,6 +106,14 @@ msgstr "Роль"
 msgid "Passwords do not match."
 msgstr "Паролі не співпадають."
 
+#: core_apps/iam/tests/test_exceptions.py:50
+msgid ""
+"Your account has been locked until 2001-01-01 01:01:01. Please contact "
+"support or try again later."
+msgstr ""
+"Ваш акаунт заблоковано до 2001-01-01 01:01:01. Будь ласка, зверніться до "
+"підтримки або спробуйте пізніше."
+
 #: core_apps/iam/views/activation_view.py:50
 msgid "Your account has been successfully activated."
 msgstr "Ваш обліковий запис було успішно активовано."
@@ -83,7 +124,7 @@ msgstr ""
 "Реєстрація успішна. Перевірте свою електронну пошту, щоб активувати "
 "обліковий запис."
 
-#: core_apps/iam/views/resend_activation_view.py:41
+#: core_apps/iam/views/resend_activation_view.py:46
 msgid ""
 "If an account is associated with this email and requires activation, an "
 "email has been sent. Please check your inbox."
