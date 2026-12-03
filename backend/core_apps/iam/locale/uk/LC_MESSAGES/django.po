@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:38+0200\n"
+"POT-Creation-Date: 2026-12-03 17:00+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,10 +46,13 @@ msgstr ""
 "запитайте нове посилання."
 
 #: core_apps/iam/exceptions.py:13 core_apps/iam/tests/test_exceptions.py:25
+#: core_apps/iam/tests/views/test_login_view.py:125
+#: core_apps/iam/tests/views/test_login_view.py:134
 msgid "The email or password you entered is incorrect."
 msgstr "Введена електронна пошта або пароль є невірними."
 
 #: core_apps/iam/exceptions.py:19 core_apps/iam/tests/test_exceptions.py:33
+#: core_apps/iam/tests/views/test_login_view.py:182
 msgid "Your account is not active yet. Please check your email to activate it."
 msgstr ""
 "Ваш акаунт ще не активовано. Перевірте електронну пошту, щоб активувати його."
@@ -117,6 +120,12 @@ msgid ""
 msgstr ""
 "Ваш акаунт заблоковано до 2001-01-01 01:01:01. Будь ласка, зверніться до "
 "підтримки або спробуйте пізніше."
+
+#: core_apps/iam/tests/views/test_login_view.py:115
+#: core_apps/iam/views/login_view.py:54
+msgid "OTP has been sent to your email. Please check your inbox to continue."
+msgstr ""
+"OTP надіслано на вашу електронну пошту. Перевірте вхідні, щоб продовжити."
 
 #: core_apps/iam/views/activation_view.py:50
 msgid "Your account has been successfully activated."
