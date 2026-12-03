@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:28+0200\n"
+"POT-Creation-Date: 2026-12-03 16:38+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,6 +33,10 @@ msgstr "Активуйте свій акаунт."
 #, python-format
 msgid "Attempted Registration at %(app_name)s"
 msgstr "Спроба реєстрації у %(app_name)s"
+
+#: core_apps/iam/emails/send_otp_email.py:14
+msgid "Your One-Time Password (OTP)."
+msgstr "Ваш одноразовий пароль (OTP)."
 
 #: core_apps/iam/exceptions.py:7 core_apps/iam/tests/test_exceptions.py:17
 msgid ""
