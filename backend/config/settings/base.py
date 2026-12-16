@@ -1,3 +1,4 @@
+from datetime import timedelta
 from os import getenv, path
 from pathlib import Path
 
@@ -213,6 +214,16 @@ LOGGING = {
     "root": {"handlers": ["loguru"], "level": "DEBUG"},
 }
 
+
+SIMPLE_JWT = {
+    "SIGNING_KEY": getenv("SIGNING_KEY", "SECRET_KEY"),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=int(getenv("ACCESS_TOKEN_LIFETIME_MINUTES", "15"))),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=int(getenv("REFRESH_TOKEN_LIFETIME_DAYS", "7"))),
+    "ROTATE_REFRESH_TOKENS": False,
+    "BLACKLIST_AFTER_ROTATION": False,
+    "USER_ID_FIELD": "id",
+    "USER_ID_CLAIM": "user_id",
+}
 
 ACTIVATION_TOKEN_EXPIRY_HOURS = getenv("ACTIVATION_TOKEN_EXPIRY_HOURS", "24")
 MAX_FAILED_LOGIN_ATTEMPTS = getenv("MAX_FAILED_LOGIN_ATTEMPTS", "5")

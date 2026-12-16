@@ -45,3 +45,9 @@ class InvalidOtpException(AppException):
     status_code = 401
     default_detail = _("Invalid OTP code.")
     default_code = "otp_invalid"
+
+
+class JwtTokenInvalidException(AppException):
+    status_code = 401
+    default_detail = _("JWT token invalid.")
+    default_code = "jwt_invalid"

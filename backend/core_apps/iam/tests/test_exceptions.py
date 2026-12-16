@@ -4,6 +4,7 @@ from core_apps.iam.exceptions import (
     InvalidActivationException,
     InvalidCredentialException,
     InvalidOtpException,
+    JwtTokenInvalidException,
     OtpExpiredException,
 )
 from django.utils.translation import gettext_lazy as _
@@ -65,4 +66,12 @@ def test_invalid_otp_exception():
 
     assert exc.status_code == status.HTTP_401_UNAUTHORIZED
     assert exc.detail == _("Invalid OTP code.")
+    assert exc.errors is None
+
+
+def test_jwt_token_invalid_exception():
+    exc = JwtTokenInvalidException()
+
+    assert exc.status_code == status.HTTP_401_UNAUTHORIZED
+    assert exc.detail == _("JWT token invalid.")
     assert exc.errors is None
