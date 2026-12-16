@@ -12,6 +12,8 @@ from core_apps.iam.throttles.auth_attempt_throttle import (
 from core_apps.users.models import User
 from django.db import transaction
 from django.utils.translation import gettext as _
+from documentation.iam.schemas.resend_otp_schema import resend_otp_schema
+from drf_spectacular.utils import extend_schema
 from loguru import logger
 from rest_framework import permissions, status
 from rest_framework.request import Request
@@ -19,6 +21,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 
+@extend_schema(**resend_otp_schema)
 class ResendOtpView(APIView):
     permission_classes = (permissions.AllowAny,)
     throttle_classes = (
