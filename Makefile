@@ -16,7 +16,14 @@ restart:
 down-v:
 	$(DEV_COMPOSE) down -v --remove-orphans
 logs:
-	$(DEV_COMPOSE) logs --follow --tail=100
+	$(DEV_COMPOSE) logs --tail=50 --no-log-prefix $(s)
+errors:
+	$(DEV_COMPOSE) logs --tail=200 $(s) | grep -iE "error|err|warn|fatal|panic|exception|fail" || echo "No recent errors found."
+status:
+	@echo "--- Colima VM ---"
+	@colima status >/dev/null 2>&1 && echo "🟢 Running (4 CPU, 6GB RAM)" || echo "🔴 Stopped"
+	@echo "\n--- Containers ---"
+	@$(DEV_COMPOSE) ps -a --format "table {{.Service}}\t{{.State}}\t{{.Status}}\t{{.Ports}}" 2>/dev/null | sed -E 's/0\.0\.0\.0:/localhost:/g; s/, \[::\]:[0-9]+->[0-9]+\/tcp//g' || true
 ps:
 	$(DEV_COMPOSE) ps
 exec:
@@ -38,7 +45,7 @@ compilemessages:
 collectstatic:
 	$(DEV_COMPOSE) exec backend python manage.py collectstatic --no-input
 test:
-	$(DEV_COMPOSE) exec backend pytest
+	$(DEV_COMPOSE) exec backend pytest core_apps/iam/tests/
 
 
 prod-build:

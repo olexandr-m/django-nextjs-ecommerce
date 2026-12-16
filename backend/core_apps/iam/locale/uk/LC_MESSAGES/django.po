@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 17:00+0200\n"
+"POT-Creation-Date: 2026-12-16 15:45+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -53,6 +53,7 @@ msgstr "Введена електронна пошта або пароль є н
 
 #: core_apps/iam/exceptions.py:19 core_apps/iam/tests/test_exceptions.py:33
 #: core_apps/iam/tests/views/test_login_view.py:182
+#: core_apps/iam/tests/views/test_resend_otp_view.py:98
 msgid "Your account is not active yet. Please check your email to activate it."
 msgstr ""
 "Ваш акаунт ще не активовано. Перевірте електронну пошту, щоб активувати його."
@@ -67,6 +68,7 @@ msgstr ""
 "підтримки або спробуйте пізніше."
 
 #: core_apps/iam/exceptions.py:34 core_apps/iam/tests/test_exceptions.py:41
+#: core_apps/iam/tests/views/test_resend_otp_view.py:109
 msgid ""
 "Your account has been locked. Please contact support or try again later."
 msgstr ""
@@ -122,7 +124,9 @@ msgstr ""
 "підтримки або спробуйте пізніше."
 
 #: core_apps/iam/tests/views/test_login_view.py:115
-#: core_apps/iam/views/login_view.py:54
+#: core_apps/iam/tests/views/test_resend_otp_view.py:78
+#: core_apps/iam/views/login_view.py:57
+#: core_apps/iam/views/resend_otp_view.py:53
 msgid "OTP has been sent to your email. Please check your inbox to continue."
 msgstr ""
 "OTP надіслано на вашу електронну пошту. Перевірте вхідні, щоб продовжити."
